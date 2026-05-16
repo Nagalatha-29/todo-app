@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern To-Do App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #581c87, #be185d);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .left {
+      color: white;
+    }
+
+    .left h1 {
+      font-size: 70px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .left span {
+      color: #ff4fd8;
+    }
+
+    .left p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #ddd6fe;
+      margin-bottom: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+    }
+
+    .card {
+      flex: 1;
+      padding: 25px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .todo-box {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      border-radius: 35px;
+      padding: 35px;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .todo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .todo-header h2 {
+      font-size: 35px;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff4fd8, #9333ea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+    }
+
+    .input-box {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .input-box input {
+      flex: 1;
+      padding: 18px;
+      border: none;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-box input::placeholder {
+      color: #ddd6fe;
+    }
+
+    .input-box button {
+      width: 65px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff4fd8, #9333ea);
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .input-box button:hover {
+      transform: scale(1.08);
+    }
+
+    ul {
+      list-style: none;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    li {
+      background: rgba(255,255,255,0.12);
+      padding: 18px 20px;
+      margin-bottom: 15px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .check {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .completed {
+      background: #22c55e;
+      border-color: #22c55e;
+    }
+
+    .done {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .delete {
+      background: rgba(255, 0, 0, 0.2);
+      border: none;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 18px;
+    }
+
+    .delete:hover {
+      background: red;
+    }
+
+    @media(max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left h1 {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="left">
+      <h1>Smart <span>To-Do</span></h1>
+
+      <p>
+        A beautiful productivity app with modern glassmorphism design,
+        vibrant gradients, smooth animations and stylish layout.
+      </p>
+
+      <div class="stats">
+        <div class="card">
+          <h2 id="completedCount">0</h2>
+          <p>Completed</p>
+        </div>
+
+        <div class="card">
+          <h2 id="pendingCount">0</h2>
+          <p>Pending</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="todo-box">
+      <div class="todo-header">
+        <div>
+          <h2>My Tasks</h2>
+          <p>Stay productive ✨</p>
+        </div>
+
+        <div class="icon">✓</div>
+      </div>
+
+      <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter a task...">
+        <button onclick="addTask()">+</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+  </div>
+
+  <script>
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const completedCount = document.getElementById('completedCount');
+    const pendingCount = document.getElementById('pendingCount');
+
+    let completed = 0;
+    let pending = 0;
+
+    function updateCounts() {
+      completedCount.innerText = completed;
+      pendingCount.innerText = pending;
+    }
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+
+      if(taskText === '') {
+        alert('Please enter a task');
+        return;
+      }
+
+      const li = document.createElement('li');
+
+      li.innerHTML = `
+        <div class="task">
+          <div class="check" onclick="toggleTask(this)"></div>
+          <span>${taskText}</span>
+        </div>
+
+        <button class="delete" onclick="deleteTask(this)">🗑</button>
+      `;
+
+      taskList.appendChild(li);
+
+      pending++;
+      updateCounts();
+
+      taskInput.value = '';
+    }
+
+    function toggleTask(element) {
+      const text = element.nextElementSibling;
+
+      if(element.classList.contains('completed')) {
+        element.classList.remove('completed');
+        element.innerHTML = '';
+        text.classList.remove('done');
+
+        completed--;
+        pending++;
+      }
+      else {
+        element.classList.add('completed');
+        element.innerHTML = '✓';
+        text.classList.add('done');
+
+        completed++;
+        pending--;
+      }
+
+      updateCounts();
+    }
+
+    function deleteTask(button) {
+      const li = button.parentElement;
+      const check = li.querySelector('.check');
+
+      if(check.classList.contains('completed')) {
+        completed--;
+      }
+      else {
+        pending--;
+      }
+
+      li.remove();
+      updateCounts();
+    }
+
+    updateCounts();
+  </script>
+
+</body>
+</html>
